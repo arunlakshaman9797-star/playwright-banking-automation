@@ -57,4 +57,21 @@ test.describe('Mock API Tests @api', () => {
     expect(responseBody.userId).toBe(1);
   });
 
+  test('pUT - Update a mock test record @api', async()=>{
+    const response =await apiContext.put(`/posts/${bankingData.api.postId}`, {
+      data: bankingData.api.updatePost
+    });
+    expect(response.status()).toBe(200);
+
+    const responseBody=await response.json();
+    expect(responseBody.title).toBe(bankingData.api.updatePost.title);
+    expect(responseBody.body).toBe(bankingData.api.updatePost.body);
+    expect(responseBody.userId).toBe(1);
+  })
+
+  test('DELETE - Delete a mock test record @api',async()=>{
+    const response = await apiContext.delete('/posts/${bankingData.api.postId}');
+    expect(response.status()).toBe(200);
+  })
+
 });
