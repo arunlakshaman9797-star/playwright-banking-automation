@@ -4,6 +4,10 @@ const bankingData = {
     username: 'invalid_demo_user',
     password: 'wrong_password'
   },
+  validUser: {
+    username: 'arun',
+    password: 'C1gn@123'
+  },
 
   api: { 
     postId: 1,
@@ -17,6 +21,9 @@ const bankingData = {
       title: 'Updated Banking Account Details',
       body: 'Testing PUT API using Playwright',
       userId: 1
+    },
+    deletePost: {
+      postId: 1
     }
   }
 

@@ -57,7 +57,7 @@ test.describe('Mock API Tests @api', () => {
     expect(responseBody.userId).toBe(1);
   });
 
-  test('pUT - Update a mock test record @api', async()=>{
+  test('PUT - Update a mock test record @api', async()=>{
     const response =await apiContext.put(`/posts/${bankingData.api.postId}`, {
       data: bankingData.api.updatePost
     });

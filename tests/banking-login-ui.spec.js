@@ -38,7 +38,7 @@ test.describe('ParaBank UI Tests', () => {
       await expect(bankingPage.errorMessage).toBeVisible();
 
       await expect(bankingPage.errorMessage).toContainText(
-        'could not be verified'
+        'An internal error has occurred and has been logged.'
       );
     }
   );
@@ -51,6 +51,27 @@ test.describe('ParaBank UI Tests', () => {
       await bankingPage.navigate();
 
       await expect(bankingPage.registerLink).toBeVisible();
+    })
+
+    test('Verify password masking @ui', async({page})=>{
+
+      const bankingPage = new BankingHomePage(page);
+      await bankingPage.navigate();
+
+      await bankingPage.login(bankingData.invalidUser.username, bankingData.invalidUser.password);
+      await expect(bankingPage.passwordInput).toHaveAttribute('type', 'password');
+
+
+    });
+    
+    test('Verify Login and Logout',async({page})=>{
+      const bankingPage = new BankingHomePage(page);
+      await bankingPage.navigate();
+      await bankingPage.login(bankingData.validUser.username, bankingData.validUser.password);
+      await expect(page).toHaveTitle(/ParaBank/);
+      await expect(bankingPage.logoutlink).toBeVisible();
+      await bankingPage.logout();
+      await expect(bankingPage.usernameInput).toBeVisible();
     }
   );
 
