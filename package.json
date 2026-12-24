@@ -1,0 +1,18 @@
+
+{
+  "name": "playwright-banking-automation",
+  "version": "1.0.0",
+  "description": "Banking UI and mock API automation using Playwright JavaScript",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --grep @ui",
+    "test:api": "playwright test --grep @api",
+    "report": "playwright show-report",
+    "test:debug": "playwright test --debug"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.0.0",
+    "dotenv": "^16.0.0"
+  }
+}
